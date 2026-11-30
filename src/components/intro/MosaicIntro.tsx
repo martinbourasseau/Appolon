@@ -93,7 +93,7 @@ export function MosaicIntro() {
     const params = new URLSearchParams(window.location.search);
     const freezeAt = params.has("intro") ? parseFloat(params.get("intro") || "0") : null;
     const q = gsap.utils.selector(stage);
-    const chrome = Array.from(document.querySelectorAll<HTMLElement>(".header, .sommaire, .bandeau-provisoire"));
+    const chrome = Array.from(document.querySelectorAll<HTMLElement>(".header"));
 
     // 1) épure au compas, tracée selon le chargement réel
     const rays = Array.from(stage.querySelectorAll<SVGGeometryElement>("[data-intro-rays] [data-ray]"));

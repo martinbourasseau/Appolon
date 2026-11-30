@@ -86,9 +86,7 @@ export function Motion() {
           .to(q("[data-hero-title]"), { yPercent: -18 * k, scale: 0.94 }, 0)
           .to(q(".hero__word"), { opacity: 0.28, ease: EASE_SOFT }, 0.35)
           .to(q("[data-hero-statue]"), { scale: 1 + 0.08 * k, yPercent: -3 * k }, 0)
-          .to(q(".hero__cue"), { opacity: 0, duration: 0.1 }, 0)
-          .fromTo(q("[data-hero-copy]"), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.25 }, 0.3)
-          .to(q("[data-hero-copy]"), { opacity: 0, y: -30, duration: 0.12 }, 0.5);
+          .to(q(".hero__cue"), { opacity: 0, duration: 0.1 }, 0);
         // sans le passage par le feu (WebGL indisponible) : sortie par la lumière du soleil
         if (!root.dataset.burn)
           gsap.fromTo(q("[data-hero-flare]"), { opacity: 0, scale: 0.3 }, {

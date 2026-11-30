@@ -62,11 +62,11 @@ export type Asset =
 
 export const assets: Asset[] = [
   /* ── Scène I — en place, provisoires ─────────────────────────── */
-  { id: "paysage-hero", file: "/provisoire/paysage.webp", width: 736, height: 510, scene: "apparition", role: "fond", palette: "aube", status: "provisoire", alt: "", source: "Paysage peint, signé (auteur à identifier)", rights: "a-verifier", notes: "Trop petit pour le zoom d'ouverture : 3840 px de large nécessaires." },
-  { id: "statue-apollon", file: "/provisoire/apollon-statue.webp", width: 678, height: 1350, scene: "apparition", role: "premier-plan", palette: "aube", status: "provisoire", alt: "Statue d'Apollon couronné de laurier, appuyé sur sa lyre", source: "Site du Groupe Bourasseau", rights: "fourni-par-martin", notes: "Image aplatie : aucun mouvement de bras possible sans calques séparés." },
-  { id: "soleil", file: "/provisoire/soleil.webp", width: 630, height: 723, scene: "apparition", role: "plan-moyen", palette: "aube", status: "provisoire", alt: "", source: "Lot du 05/11", rights: "a-verifier" },
-  { id: "nuage-peint", file: "/provisoire/nuage-peint.webp", width: 640, height: 344, scene: "apparition", role: "plan-moyen", palette: "aube", status: "provisoire", alt: "", source: "Lot du 05/11", rights: "a-verifier" },
-  { id: "nuage-grave", file: "/provisoire/nuage-grave.webp", width: 579, height: 251, scene: "apparition", role: "premier-plan", palette: "aube", status: "provisoire", alt: "", source: "Lot du 05/11", rights: "a-verifier" },
+  { id: "paysage-hero", file: "/matieres/paysage.webp", width: 736, height: 510, scene: "apparition", role: "fond", palette: "aube", status: "provisoire", alt: "", source: "Paysage peint, signé (auteur à identifier)", rights: "a-verifier", notes: "Trop petit pour le zoom d'ouverture : 3840 px de large nécessaires." },
+  { id: "statue-apollon", file: "/matieres/apollon-statue.webp", width: 678, height: 1350, scene: "apparition", role: "premier-plan", palette: "aube", status: "provisoire", alt: "Statue d'Apollon couronné de laurier, appuyé sur sa lyre", source: "Site du Groupe Bourasseau", rights: "fourni-par-martin", notes: "Image aplatie : aucun mouvement de bras possible sans calques séparés." },
+  { id: "soleil", file: "/matieres/soleil.webp", width: 630, height: 723, scene: "apparition", role: "plan-moyen", palette: "aube", status: "provisoire", alt: "", source: "Lot du 05/11", rights: "a-verifier" },
+  { id: "nuage-peint", file: "/matieres/nuage-peint.webp", width: 640, height: 344, scene: "apparition", role: "plan-moyen", palette: "aube", status: "provisoire", alt: "", source: "Lot du 05/11", rights: "a-verifier" },
+  { id: "nuage-grave", file: "/matieres/nuage-grave.webp", width: 579, height: 251, scene: "apparition", role: "premier-plan", palette: "aube", status: "provisoire", alt: "", source: "Lot du 05/11", rights: "a-verifier" },
 
   /* ── Lot du 06/11 — préparées, destinations proposées ─────────── */
   { id: "nuit-aquarelle-constellations", file: "/assets/prepared/nuit-aquarelle-constellations.webp", width: 736, height: 1308, scene: "ingenierie", role: "fond", palette: "nuit", status: "a-valider", alt: "", source: "Aquarelle bleue aux constellations dorées (auteur à identifier)", rights: "a-verifier", notes: "Portrait : idéal en mobile ; à agrandir ×3,5 en ordinateur." },

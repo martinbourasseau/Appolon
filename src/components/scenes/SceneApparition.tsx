@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { ProvisoireTag } from "@/components/scene-kit/Provisoire";
 import { IntroRays } from "@/components/intro/IntroRays";
 import { BurnTransition } from "@/components/transition/BurnTransition";
 
@@ -18,7 +17,7 @@ import { BurnTransition } from "@/components/transition/BurnTransition";
  * Bras : un point d'ancrage est prévu (data-hero-arm) mais aucun mouvement
  * n'est simulé tant que les calques séparés ne sont pas fournis.
  *
- * ⚠ Toutes les images de cette scène sont PROVISOIRES.
+ * La phrase d'introduction est portée par le sommaire (cartouche).
  */
 export function SceneApparition() {
   return (
@@ -28,7 +27,7 @@ export function SceneApparition() {
         <div className="intro-veil" aria-hidden="true" />
         <div className="hero__sky" data-hero-sky>
           <Image
-            src="/provisoire/paysage.webp"
+            src="/matieres/paysage.webp"
             alt=""
             fill
             sizes="100vw"
@@ -39,7 +38,7 @@ export function SceneApparition() {
         </div>
         <div className="hero__light" data-hero-light aria-hidden="true" />
 
-        <Image src="/provisoire/soleil.webp" alt="" width={630} height={723} className="hero__sun" data-hero-sun loading="eager" />
+        <Image src="/matieres/soleil.webp" alt="" width={630} height={723} className="hero__sun" data-hero-sun loading="eager" />
 
         <h1 id="hero-title" className="hero__title" data-hero-title>
           <span className="hero__kicker">Création de sites web</span>
@@ -54,7 +53,7 @@ export function SceneApparition() {
 
         <div className="hero__statue" data-hero-statue>
           <Image
-            src="/provisoire/apollon-statue.webp"
+            src="/matieres/apollon-statue.webp"
             alt="Statue d'Apollon couronné de laurier, appuyé sur sa lyre"
             width={678}
             height={1350}
@@ -72,21 +71,10 @@ export function SceneApparition() {
         {/* Sortie par la lumière : le soleil envahit l'écran, l'arche de la scène II s'ouvre dans ce blanc */}
         <div className="hero__flare" data-hero-flare aria-hidden="true" />
 
-        <div className="hero__copy" data-hero-copy>
-          <p className="hero__line">
-            La création web, comme <em>un art</em> et comme <em>une ingénierie</em>.
-          </p>
-        </div>
-
         <p className="hero__cue" aria-hidden="true">
           <span>Défiler</span>
         </p>
 
-        <div className="hero__notes">
-          <ProvisoireTag note="Paysage : 736 px, signé, droits à vérifier — remplacer par un paysage HD en 3 couches" />
-          <ProvisoireTag note="Statue : version du site du groupe, basse définition — bras non animé" />
-          <ProvisoireTag note="Soleil : détourage automatique sur fond blanc" />
-        </div>
       </div>
       {/* Passage I → II : la scène se consume, la caméra entre dans le tableau suivant */}
       <BurnTransition />

@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 /** Fenêtre du défilement de la scène I consacrée au passage (fraction) */
 const START = 0.5;
-const PAINTING_A = "/provisoire/paysage.webp";
+const PAINTING_A = "/matieres/paysage.webp";
 const PAINTING_B = "/scenes/concevoir/corot-san-bartolomeo.webp";
 
 /**
