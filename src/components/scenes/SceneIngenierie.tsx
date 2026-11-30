@@ -1,6 +1,10 @@
+import Image from "next/image";
 import type { Scene } from "@/content/scenes";
+import { StarField } from "@/components/scene-kit/StarField";
 import { ChapterOpener } from "@/components/scene-kit/ChapterOpener";
-import { Folios, Lead } from "@/components/scene-kit/Editorial";
+import { SceneDecor } from "@/components/scene-kit/SceneLayer";
+import { Frieze } from "@/components/scene-kit/Frieze";
+import { Folios } from "@/components/scene-kit/Editorial";
 
 /**
  * SCÈNE III — L'ingénierie (nuit).
@@ -34,7 +38,14 @@ export function SceneIngenierie({ scene }: { scene: Scene }) {
     <section id={scene.id} className="scene scene--nuit" data-scene aria-label={scene.nav}>
       <ChapterOpener scene={scene} />
       <div className="scene__body">
-        {scene.lead ? <Lead text={scene.lead} /> : null}
+        {/* Ciel de la zone bleue : l'aquarelle fournie par Martin, sous des étoiles vivantes */}
+        <div className="night-sky" aria-hidden="true">
+          <Image src="/scenes/ingenierie/nuit-aquarelle-constellations.webp" alt="" fill sizes="100vw" className="night-sky__img" />
+          <Image src="/scenes/ingenierie/nuit-ciel-nebuleuse.webp" alt="" fill sizes="100vw" className="night-sky__nebula" />
+          <StarField density={0.00012} />
+        </div>
+        <Frieze />
+        <SceneDecor items={scene.decor} />
 
         <div className="engine">
           <figure className="tablet" data-code>
@@ -64,6 +75,11 @@ export function SceneIngenierie({ scene }: { scene: Scene }) {
         </div>
 
         {scene.folios ? <Folios items={scene.folios} numeral={scene.numeral} /> : null}
+      </div>
+      {/* Sortie de la zone bleue : l'aube — les étoiles s'éteignent, la lumière du jour monte */}
+      <div className="dawn" data-dawn aria-hidden="true">
+        <StarField className="dawn__stars" density={0.00008} />
+        <div className="dawn__sun" data-dawn-sun />
       </div>
     </section>
   );
