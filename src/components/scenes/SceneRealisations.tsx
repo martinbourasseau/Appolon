@@ -4,13 +4,13 @@ import { realisations } from "@/content/realisations";
 import { ChapterOpener } from "@/components/scene-kit/ChapterOpener";
 import { SceneDecor } from "@/components/scene-kit/SceneLayer";
 import { Frieze } from "@/components/scene-kit/Frieze";
-import { Provisoire } from "@/components/scene-kit/Provisoire";
 
 /**
  * SCÈNE V — Les réalisations.
- * Galerie horizontale : la scène se fixe et les projets défilent de
- * droite à gauche au rythme du défilement vertical (data-gallery).
- * Liste vide → trois emplacements provisoires.
+ * Galerie horizontale (ordinateur) : la scène se fixe et les projets
+ * défilent de droite à gauche au rythme du défilement vertical.
+ * Chaque projet : la capture réelle du site, posée dans un cadre fin ;
+ * au survol, la version téléphone glisse devant et le cadre se dore.
  */
 export function SceneRealisations({ scene }: { scene: Scene }) {
   return (
@@ -23,31 +23,42 @@ export function SceneRealisations({ scene }: { scene: Scene }) {
       <div className="gallery" data-gallery>
         <div className="gallery__stage">
           <ul className="gallery__track" data-gallery-track>
-            {realisations.length
-              ? realisations.map((r, i) => (
-                  <li key={r.slug} className="work">
-                    <div className="work__img">
-                      <Image src={r.image.src} alt={r.image.alt} width={r.image.width} height={r.image.height} sizes="(max-width: 768px) 86vw, 60vw" />
-                    </div>
-                    <p className="work__meta">
-                      <span>{String(i + 1).padStart(2, "0")}</span> {r.title} <em>{r.category}</em>
-                    </p>
-                  </li>
-                ))
-              : [1, 2, 3].map((n) => (
-                  <li key={n} className="work">
-                    <div className="work__img">
-                      <Provisoire
-                        label={`Réalisation ${n}`}
-                        expected="Capture d'un site réel 2400 × 1500 + titre, catégorie, année et lien — sur indication de Martin."
-                        ratio="16 / 10"
-                      />
-                    </div>
-                    <p className="work__meta">
-                      <span>0{n}</span> Projet à venir <em>Site web</em>
-                    </p>
-                  </li>
-                ))}
+            {realisations.map((r) => (
+              <li key={r.slug} className={`work work--${r.tone}`}>
+                <a className="work__visual" href={r.href} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
+                  <span className="work__frame">
+                    <Image
+                      className="work__shot"
+                      src={r.image.src}
+                      alt=""
+                      width={r.image.width}
+                      height={r.image.height}
+                      sizes="(max-width: 768px) 92vw, 52vw"
+                      quality={85}
+                    />
+                  </span>
+                  <span className="work__phone">
+                    <Image src={r.mobile.src} alt="" width={r.mobile.width} height={r.mobile.height} sizes="(max-width: 768px) 30vw, 12vw" quality={85} />
+                  </span>
+                </a>
+                <div className="work__body">
+                  <h3 className="work__title">{r.title}</h3>
+                  <p className="work__summary">{r.summary}</p>
+                  <p className="work__direction">{r.direction}</p>
+                  <ul className="work__services" aria-label="Services réalisés">
+                    {r.services.map((s) => (
+                      <li key={s}>{s}</li>
+                    ))}
+                  </ul>
+                  <a className="work__visit" href={r.href} target="_blank" rel="noopener">
+                    <span>Visiter le site</span>
+                    <span className="work__domain">{r.domain}</span>
+                    <span className="sr-only"> (nouvel onglet)</span>
+                  </a>
+                </div>
+                <p className="sr-only">{r.image.alt}</p>
+              </li>
+            ))}
           </ul>
         </div>
       </div>

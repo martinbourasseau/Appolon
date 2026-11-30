@@ -26,6 +26,8 @@ export const site = {
   contact: {
     email: null as string | null,
     bookingUrl: null as string | null,
+    /** Formulaire de contact du Groupe Bourasseau (réel, en ligne) */
+    formUrl: "https://www.groupebourasseau.com/contact" as string | null,
     formEndpoint: null as string | null,
   },
 
@@ -33,6 +35,6 @@ export const site = {
     publisher: null as string | null,
     siret: null as string | null,
     address: null as string | null,
-    host: null as string | null,
+    host: "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis" as string | null,
   },
 } as const;

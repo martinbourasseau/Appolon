@@ -4,7 +4,6 @@ import { orders, technologies } from "@/content/technologies";
 import { ChapterOpener } from "@/components/scene-kit/ChapterOpener";
 import { SceneDecor } from "@/components/scene-kit/SceneLayer";
 import { Frieze } from "@/components/scene-kit/Frieze";
-import { ProvisoireTag } from "@/components/scene-kit/Provisoire";
 import { DeskScene } from "@/components/desk/DeskScene";
 import { WordCloud } from "@/components/scene-kit/WordCloud";
 
@@ -35,8 +34,7 @@ export function SceneOutils({ scene }: { scene: Scene }) {
 
         <div className="ordres">
           <div className="ordres__colonnes" data-depth="0.15">
-            <Image src="/provisoire/colonnes.webp" alt="Les trois ordres : dorique, ionique, corinthien" width={730} height={1308} />
-            <ProvisoireTag note="Colonnes : détourage automatique, basse définition" />
+            <Image src="/matieres/colonnes.webp" alt="Les trois ordres : dorique, ionique, corinthien" width={730} height={1308} />
           </div>
           <div className="ordres__list" data-reveal="stagger">
             {keys.map((k) => (
@@ -52,13 +50,11 @@ export function SceneOutils({ scene }: { scene: Scene }) {
                       <li key={t.name} className={t.confirmed ? "" : "is-unconfirmed"}>
                         <span className="tech__name">{t.name}</span>
                         <span className="tech__role">{t.role}</span>
-                        {t.confirmed ? null : <span className="tech__flag">à confirmer</span>}
                       </li>
                     ))}
                 </ul>
               </div>
             ))}
-            <ProvisoireTag note="Liste limitée aux outils de ce site — à compléter par Martin" />
           </div>
         </div>
       </div>

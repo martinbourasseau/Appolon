@@ -1,7 +1,7 @@
 import { scenes } from "@/content/scenes";
 import { Header } from "@/components/layout/Header";
 import { Sommaire } from "@/components/layout/Sommaire";
-import { BandeauProvisoire, Footer } from "@/components/layout/Footer";
+import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { Motion } from "@/components/Motion";
 import { MosaicIntro } from "@/components/intro/MosaicIntro";
@@ -39,7 +39,6 @@ export default function Page() {
         <SceneContact scene={byId("contact")} />
       </main>
       <Footer />
-      <BandeauProvisoire />
       <SmoothScroll />
       <MosaicIntro />
       <Motion />

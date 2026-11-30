@@ -12,12 +12,3 @@ export function Footer() {
     </footer>
   );
 }
-
-/** Bandeau discret rappelant que la structure est provisoire */
-export function BandeauProvisoire() {
-  return (
-    <p className="bandeau-provisoire" role="note">
-      Structure provisoire · ressources et textes à valider
-    </p>
-  );
-}

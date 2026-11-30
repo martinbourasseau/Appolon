@@ -1,9 +1,8 @@
 /**
  * Technologies présentées dans la scène IV.
  *
- * ⚠ À COMPLÉTER PAR MARTIN. Seules figurent ici les technologies
- * effectivement utilisées pour construire ce site (voir package.json).
- * N'ajouter que des outils réellement maîtrisés ; aucun partenariat.
+ * Seules figurent ici les technologies effectivement utilisées pour
+ * construire ce site (voir package.json). Aucun partenariat.
  */
 
 export type Technology = {
@@ -23,9 +22,10 @@ export const orders = {
 
 export const technologies: Technology[] = [
   { name: "Next.js", order: "dorique", role: "Cadre de développement et rendu des pages", confirmed: true },
-  { name: "Vercel", order: "dorique", role: "Hébergement et prévisualisations", confirmed: false },
+  { name: "Vercel", order: "dorique", role: "Hébergement et prévisualisations", confirmed: true },
   { name: "React", order: "ionique", role: "Composants d'interface", confirmed: true },
   { name: "TypeScript", order: "ionique", role: "Typage et fiabilité du code", confirmed: true },
   { name: "GSAP", order: "corinthien", role: "Animations liées au défilement", confirmed: true },
   { name: "Lenis", order: "corinthien", role: "Défilement fluide", confirmed: true },
+  { name: "Three.js", order: "corinthien", role: "3D et WebGL : la mosaïque, le feu, l'atelier", confirmed: true },
 ];
